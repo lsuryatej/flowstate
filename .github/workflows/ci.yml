@@ -44,8 +44,12 @@ jobs:
       - name: Typecheck (tsc)
         run: npx tsc -b
 
-      - name: Cargo Check
-        run: cd src-tauri && cargo check
+      - name: Build web app
+        run: bun run build
 
-      - name: Build Sidecar
-        run: bun run build:sidecar
+      # The Rust build fails unless the binaries it bundles already exist.
+      - name: Build sidecar
+        run: bun run build:sidecar && node scripts/build-sidecar-binary.mjs
+
+      - name: Cargo check
+        run: cd src-tauri && cargo check
